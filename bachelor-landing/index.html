@@ -3,21 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bachelor Thesis Landing</title>
 
-    <!-- SEO -->
-    <meta name="description" content="Landing page for bachelor thesis presentation">
+    <title>Бакалаврська робота</title>
+    <meta name="description" content="Лендінг для представлення бакалаврської роботи">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Бакалаврська робота">
+    <meta property="og:description" content="Лендінг для представлення бакалаврської роботи">
+    <meta property="og:type" content="website">
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ScholarlyArticle",
+            "name": "Назва бакалаврської роботи",
+            "author": "Твоє Ім'я"
+        }
+    </script>
 </head>
+
 <body>
 
 <header>
-    <h1>Назва бакалаврської роботи</h1>
+    <nav aria-label="Main navigation">
+        <h1>Назва бакалаврської роботи</h1>
+    </nav>
 </header>
 
+<main>
+
+    <section id="about">
+        <h2>Короткий опис</h2>
+        <p>Короткий опис роботи до 300 символів.</p>
+    </section>
+
+    <section id="keywords">
+        <h2>Ключові слова</h2>
+        <p>VR, Unity, Simulator</p>
+    </section>
+
+    <section id="goal">
+        <h2>Мета дослідження</h2>
+        <p>Метою є розробка симулятора...</p>
+    </section>
+
+    <section id="tasks">
+        <h2>Основні завдання</h2>
+        <ul>
+            <li>Аналіз предметної області</li>
+            <li>Розробка архітектури</li>
+            <li>Створення сцен</li>
+        </ul>
+    </section>
+
+    <section id="results">
+        <h2>Очікувані результати</h2>
+        <p>Створення навчального симулятора.</p>
+    </section>
+
+    <section id="contacts">
+        <h2>Контакти</h2>
+        <p>Email: your@email.com</p>
+    </section>
+
+    <section id="visual">
+        <h2>Візуальні матеріали</h2>
+        <img src="img/university-logo.png" alt="University Logo">
+    </section>
+
+</main>
+
+<footer>
+    <h3>© 2026 Bachelor Landing</h3>
+</footer>
+
 <script src="js/script.js"></script>
+
 </body>
 </html>
