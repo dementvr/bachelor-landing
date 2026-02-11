@@ -1,0 +1,231 @@
+:root{
+  --bg: #0b1020;
+  --surface: rgba(255,255,255,.06);
+  --surface-2: rgba(255,255,255,.10);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.70);
+  --border: rgba(255,255,255,.14);
+  --shadow: 0 12px 40px rgba(0,0,0,.35);
+
+  --accent: #7c5cff;
+  --accent-2: #38bdf8;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --max: 1100px;
+  --pad: 20px;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 20% 0%, rgba(124,92,255,.22), transparent 60%),
+    radial-gradient(900px 450px at 90% 20%, rgba(56,189,248,.18), transparent 60%),
+    linear-gradient(180deg, #070a12 0%, var(--bg) 60%, #070a12 100%);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+img{
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover{ text-decoration: underline; }
+
+:focus-visible{
+  outline: 3px solid rgba(56,189,248,.8);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Layout */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(7,10,18,.55);
+  border-bottom: 1px solid var(--border);
+}
+
+header nav{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header h1{
+  margin: 0;
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+/* Optional small nav links if you add them later */
+.nav-links{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.nav-links a{
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: transparent;
+}
+.nav-links a:hover{
+  background: rgba(255,255,255,.06);
+  text-decoration: none;
+}
+
+/* Main container */
+main{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 34px var(--pad) 70px;
+}
+
+main > section{
+  margin: 18px 0;
+  padding: 22px;
+  background: linear-gradient(180deg, var(--surface), rgba(255,255,255,.04));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+main > section::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background:
+    radial-gradient(800px 240px at 15% 0%, rgba(124,92,255,.14), transparent 55%),
+    radial-gradient(600px 220px at 85% 20%, rgba(56,189,248,.12), transparent 55%);
+  pointer-events: none;
+}
+
+main > section > *{
+  position: relative;
+}
+
+h2{
+  margin: 0 0 10px;
+  font-size: clamp(18px, 2.6vw, 22px);
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+p{
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+p:last-child{ margin-bottom: 0; }
+
+strong{ color: var(--text); }
+
+/* Lists */
+ul{
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+ul li{
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color: var(--muted);
+  position: relative;
+}
+
+ul li::before{
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 4px rgba(124,92,255,.12);
+}
+
+ul li{
+  padding-left: 28px;
+}
+
+/* Visual section image */
+#visual img{
+  margin-top: 12px;
+  width: min(420px, 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Contacts */
+#contacts p{
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05);
+}
+
+/* Footer */
+footer{
+  border-top: 1px solid var(--border);
+  background: rgba(7,10,18,.6);
+}
+
+footer h3{
+  margin: 0;
+  padding: 18px var(--pad);
+  max-width: var(--max);
+  margin-inline: auto;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px){
+  header nav{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  main{
+    padding-top: 22px;
+  }
+  main > section{
+    padding: 18px;
+  }
+}
